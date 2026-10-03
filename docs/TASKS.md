@@ -1,0 +1,190 @@
+# Development Tasks
+
+Agents: read `/AGENTS.md` before working on this file. Check an item only after its acceptance criteria are actually met.
+
+## M0 — Handoff documentation
+
+- [x] Define product goal and non-goals.
+- [x] Define agent engineering contract.
+- [x] Document architecture boundaries.
+- [x] Create milestone backlog.
+
+**Definition of done:** a new coding agent can determine product direction, current state, constraints, and next work without relying on chat history.
+
+---
+
+## M1 — Validate Voice IME shell
+
+Existing code is a skeleton, not yet verified on the target physical device.
+
+### M1.1 Build hygiene
+- [ ] Add/use Gradle Wrapper so `./gradlew assembleDebug` is reproducible.
+- [ ] Build debug APK successfully.
+- [ ] Fix compile/resource/API issues without changing product architecture.
+
+Acceptance:
+- clean checkout can build with documented JDK/Android SDK prerequisites;
+- exact command is documented.
+
+### M1.2 Physical-device acceptance
+- [ ] Install on physical Android device.
+- [ ] Enable Local AI Voice in input method settings.
+- [ ] From a Gboard text field, switch to Local AI Voice.
+- [ ] Press test commit and verify text reaches the original app.
+- [ ] Press return and verify Gboard/previous IME is restored, or document exact fallback behavior.
+- [ ] Record Android version/device and observed switching steps.
+
+Acceptance:
+`Gboard → Local AI Voice → commit → Gboard/previous IME` is demonstrated end-to-end.
+
+**Agent note:** do not mark physical-device items complete based only on emulator/build results.
+
+---
+
+## M2 — Audio capture
+
+### M2.1 Permission flow
+- [ ] Add runtime `RECORD_AUDIO` permission handling.
+- [ ] Provide clear denied/permanently-denied state.
+- [ ] Ensure IME remains usable when permission is unavailable.
+
+### M2.2 Recorder abstraction
+- [ ] Create `audio/` package.
+- [ ] Implement recorder independently of `VoiceImeService`.
+- [ ] Define deterministic audio format.
+- [ ] Support start, stop, cancel.
+- [ ] Add maximum duration.
+- [ ] Ensure resources are released on cancellation/service teardown.
+
+### M2.3 Audio validation screen/path
+- [ ] Provide development path to record a short clip outside model inference.
+- [ ] Verify non-empty PCM/WAV output.
+- [ ] Record duration and byte size.
+- [ ] Add unit tests for pure audio conversion/header code where practical.
+
+Acceptance:
+a short utterance can be captured repeatedly without crashes/leaked recorder state and produces deterministic model-ready audio.
+
+---
+
+## M3 — Local AI inference spike
+
+Do this as an isolated experiment before deeply wiring it into IME lifecycle.
+
+### M3.1 Research/runtime integration
+- [ ] Verify current Google AI Edge/LiteRT-LM dependency/API versions from primary sources.
+- [ ] Document model/runtime hardware requirements.
+- [ ] Determine required audio representation.
+- [ ] Determine whether audio input is complete-clip only or supports useful incremental streaming.
+- [ ] Record model licensing/distribution requirements.
+
+### M3.2 Engine implementation
+- [ ] Implement a LiteRT-backed `VoiceInferenceEngine` (or revise interface with rationale).
+- [ ] Keep model initialization separate from per-utterance inference.
+- [ ] Support cancellation.
+- [ ] Return structured errors rather than crashing IME.
+
+### M3.3 Prompt/output contract
+- [ ] Implement Raw mode.
+- [ ] Implement Smart Traditional Chinese mode.
+- [ ] Smart mode removes non-semantic fillers.
+- [ ] Smart mode adds punctuation/corrects obvious recognition errors.
+- [ ] Verify prompts do not cause the model to answer dictated requests.
+
+### M3.4 Benchmarks
+For representative short Traditional Chinese clips record:
+- [ ] audio duration;
+- [ ] preprocessing time;
+- [ ] model initialization/warmup;
+- [ ] TTFT if available;
+- [ ] generation/inference time;
+- [ ] total post-stop latency;
+- [ ] approximate memory use;
+- [ ] qualitative transcription errors.
+
+Acceptance:
+we have real measurements, not architectural guesses.
+
+---
+
+## M4 — Pipeline architecture decision
+
+- [ ] Evaluate one-pass audio → Gemma → final text.
+- [ ] Evaluate a hybrid/local-ASR option if one-pass latency or streaming UX is insufficient.
+- [ ] Compare Traditional Chinese accuracy, post-stop latency, memory, model size, implementation complexity and provisional-text UX.
+- [ ] Add `docs/adr/0001-inference-pipeline.md` recording the selected design and evidence.
+
+Decision heuristic:
+- Prefer one-pass if quality is good and post-stop latency is close to the product target.
+- If roughly 10 s utterances repeatedly require ~4+ s after stop, prioritize investigating hybrid streaming ASR rather than polishing around the delay.
+
+Acceptance:
+pipeline choice is documented with measurements and trade-offs.
+
+---
+
+## M5 — Integrated MVP
+
+- [ ] Replace test commit button with record/stop flow.
+- [ ] Show explicit Idle/Recording/Processing/Error state.
+- [ ] Connect recorder to selected inference pipeline.
+- [ ] Display recoverable result before/while committing when appropriate.
+- [ ] Commit final text through `InputConnection`.
+- [ ] Return to previous IME after successful commit if reliable.
+- [ ] Cancel safely.
+- [ ] Prevent stale async result from committing into a newer editor/session.
+- [ ] Handle empty/no-speech output.
+
+Acceptance:
+user can dictate Traditional Chinese into multiple normal Android apps with no cloud dependency in the core path.
+
+---
+
+## M6 — UX and reliability
+
+- [ ] Replace prototype programmatic UI with maintainable UI implementation.
+- [ ] Add clear microphone/recording feedback.
+- [ ] Add Raw/Smart mode selector.
+- [ ] Add model readiness/download diagnostics.
+- [ ] Handle rotation/service recreation/lifecycle as applicable.
+- [ ] Handle calls/audio focus interruptions.
+- [ ] Audit password/sensitive fields.
+- [ ] Ensure dictated content is not logged.
+- [ ] Test rapid start/stop/cancel.
+- [ ] Test focus changes during inference.
+- [ ] Test long utterance/max-duration behavior.
+
+---
+
+## M7 — Beta validation
+
+Test at minimum:
+- [ ] messaging app text field;
+- [ ] browser text field;
+- [ ] notes/editor;
+- [ ] ChatGPT or equivalent chat input;
+- [ ] multiline editor.
+
+Record:
+- [ ] Android/OEM/device;
+- [ ] switching friction;
+- [ ] crashes/errors;
+- [ ] latency distribution;
+- [ ] common recognition failures;
+- [ ] memory/thermal observations.
+
+Then:
+- [ ] write privacy documentation;
+- [ ] write installation/model setup guide;
+- [ ] define release signing/distribution strategy;
+- [ ] prepare a small closed beta.
+
+---
+
+## Open research questions
+
+- [ ] Can current LiteRT-LM/Gemma audio inference accept incremental PCM/audio frames in a way useful for live dictation?
+- [ ] Can a third-party voice IME be invoked from current Gboard UI on target devices, or is explicit IME switching always required?
+- [ ] Does a third-party Android `RecognitionService` materially improve invocation UX, and does Gboard ever respect the selected provider?
+- [ ] How reliable is automatic return to previous IME across Android 14–16 and major OEMs?
+- [ ] Which local pipeline gives the best Traditional Chinese accuracy/latency/model-size trade-off?
