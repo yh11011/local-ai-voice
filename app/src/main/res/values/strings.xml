@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Local AI Voice</string>
+    <string name="ime_name">Local AI Voice</string>
+    <string name="voice_subtype">Local AI Voice (繁體中文)</string>
+    <string name="enable_ime">啟用 Local AI Voice</string>
+    <string name="choose_ime">選擇輸入法</string>
+    <string name="intro">Voice IME 技術驗證版。平常繼續使用 Gboard，需要語音時切換到 Local AI Voice。</string>
+    <string name="test_commit">輸入測試文字</string>
+    <string name="back_keyboard">返回原鍵盤</string>
+    <string name="poc_text">Local AI Voice 測試成功</string>
+</resources>
