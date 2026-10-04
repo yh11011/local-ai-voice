@@ -15,6 +15,8 @@
 
 ## Change log (latest 20)
 
+- 2026-10-04: Clarify VPS/GitHub delivery and user-computer device testing; no code or entry-point changes.
+
 - 2026-10-04: Update CI Actions and explicitly install platform-tools; replace obsolete SDK tools package. No entry-point changes.
 
 - 2026-10-04: Add project map, reproducible Gradle build/CI, setup diagnostics, local test editor and guarded IME test flow. Recording/model work remains gated on physical-device acceptance.

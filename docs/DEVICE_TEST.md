@@ -8,16 +8,23 @@
 依 AGENTS.md，完成此流程的實機驗收後才開始 M2 錄音及 M3 本機模型實驗。
 完整 MVP 將提供手動模型匯入、Raw/Smart 繁中模式、推論量測、結果確認及 session 安全取消。
 
-## 安裝
+## 測試分工
+
+VPS 負責開發、建置檢查及推送 GitHub；使用者在自己的電腦下載／編譯、連接小米 15 並執行實機測試。VPS 不需要也不等待 adb 連線。
+
+實機結果由使用者回報，再依結果更新 M1.2 與開始後續開發；沒有回報前不宣稱實機驗收通過。
+
+## 在自己的電腦取得 APK
+
+- 自行編譯：clone／pull GitHub 的 `main` 分支，用 Android Studio 開啟專案，依 README 的 JDK／SDK 需求編譯。
+- 直接下載：GitHub → Actions → 成功的 Android Debug APK 執行紀錄 → Artifacts → `local-ai-voice-debug`，解壓取得 `app-debug.apk`。
+
+## 在自己的電腦安裝
 
 使用 Android Studio 的 Android SDK Platform-Tools，或系統提供的 adb。
-USB：啟用開發人員選項及 USB 偵錯、接線並在手機接受本機授權。
-無線：手機與執行 adb 的主機必須能直接連線；配對連接埠和偵錯連接埠可能不同。
+啟用手機的開發人員選項及 USB 偵錯，以 USB 連接自己的電腦，並在手機接受該電腦授權。
 
 ```bash
-adb pair PHONE_IP:PAIRING_PORT
-# 依提示輸入手機上當次配對碼，不把配對碼寫入 Git。
-adb connect PHONE_IP:DEBUG_PORT
 adb devices -l
 adb -s DEVICE_SERIAL install -r app/build/outputs/apk/debug/app-debug.apk
 adb -s DEVICE_SERIAL shell am start -n dev.nex11.localaivoice/.MainActivity
@@ -51,8 +58,8 @@ adb -s DEVICE_SERIAL shell ime list -s
 
 ## 實際結果
 
-- 目標裝置：使用者指定小米 15；Android/HyperOS 版本及 RAM 待手機連線確認。
-- 2026-10-04：開發環境 adb 已安裝；`adb devices -l` 沒有連線裝置，USB 只有虛擬機裝置。
+- 目標裝置：使用者指定小米 15；Android/HyperOS 版本及 RAM 待使用者回報。
+- 2026-10-04：確認 VPS 不連接手機；實機測試在使用者自己的電腦進行。GitHub Actions 已成功建置並上傳 APK。
 - 本機建置：Debug APK 成功（約 3.4 MB），v2 簽章驗證通過；Lint 0 錯誤、4 警告。單元測試任務 NO-SOURCE，尚無案例。
 - 安裝／啟用／切換／輸入／返回：尚未實機驗證，M1.2 保持未完成。
 - 錄音、辨識品質及延遲：尚未實作或驗證。

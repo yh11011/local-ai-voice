@@ -49,7 +49,17 @@ previous keyboard
 
 The current research path evaluates Google AI Edge LiteRT-LM / Gemma audio inference against a possible hybrid local-ASR + LLM cleanup pipeline. The choice is intentionally not frozen until measurements exist.
 
-## Build
+## Build and test on your own computer
+
+Development runs on a VPS; physical-device testing runs on your own computer. No adb connection to the VPS is needed.
+
+Clone the private repository while signed in to an account with access (or pull `main` in your existing checkout):
+
+```bash
+git clone https://github.com/yh11011/local-ai-voice.git
+cd local-ai-voice
+```
+
 
 Use JDK 17, Android SDK Platform 35 and Build Tools 34.0.0. The project pins Gradle 8.9 through its checksum-verified Wrapper.
 
