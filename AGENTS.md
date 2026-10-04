@@ -152,9 +152,10 @@ At the beginning of a task:
 1. read this file;
 2. read `docs/PROJECT_PLAN.md`;
 3. read `docs/ARCHITECTURE.md`;
-4. read `docs/TASKS.md`;
-5. inspect current code and git status;
-6. choose the first incomplete task whose prerequisites are satisfied.
+4. read `docs/AI_EDGE_INTEGRATION.md` before any model/runtime work;
+5. read `docs/TASKS.md`;
+6. inspect current code and git status;
+7. choose the first incomplete task whose prerequisites are satisfied.
 
 At the end:
 - keep commits scoped;

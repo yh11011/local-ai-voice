@@ -74,6 +74,8 @@ a short utterance can be captured repeatedly without crashes/leaked recorder sta
 Do this as an isolated experiment before deeply wiring it into IME lifecycle.
 
 ### M3.1 Research/runtime integration
+
+Implementation handoff: read `docs/AI_EDGE_INTEGRATION.md` first. **AI Edge Gallery is a reference app; integrate the `com.google.ai.edge.litertlm:litertlm-android` runtime, not a Gallery SDK.**
 - [ ] Verify current Google AI Edge/LiteRT-LM dependency/API versions from primary sources.
 - [ ] Document model/runtime hardware requirements.
 - [ ] Determine required audio representation.
