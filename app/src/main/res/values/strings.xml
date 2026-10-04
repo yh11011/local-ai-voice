@@ -4,8 +4,21 @@
     <string name="voice_subtype">Local AI Voice (繁體中文)</string>
     <string name="enable_ime">啟用 Local AI Voice</string>
     <string name="choose_ime">選擇輸入法</string>
-    <string name="intro">Voice IME 技術驗證版。平常繼續使用 Gboard，需要語音時切換到 Local AI Voice。</string>
+    <string name="intro">Local AI Voice 鍵盤流程測試版\n平常繼續使用 Gboard，需要語音時切換到 Local AI Voice。</string>
     <string name="test_commit">輸入測試文字</string>
     <string name="back_keyboard">返回原鍵盤</string>
     <string name="poc_text">Local AI Voice 測試成功</string>
+    <string name="ime_disabled">狀態：尚未啟用，請先按下方按鈕。</string>
+    <string name="ime_enabled">狀態：已啟用，請在文字欄位切換輸入法。</string>
+    <string name="ime_selected">狀態：目前已選擇 Local AI Voice。</string>
+    <string name="test_instructions">1. 啟用 Local AI Voice。\n2. 點下方測試欄位，先使用 Gboard。\n3. 用系統鍵盤切換按鈕或「選擇輸入法」切換到 Local AI Voice。\n4. 按「輸入測試文字」，確認文字出現在欄位。\n5. 按「返回原鍵盤」，確認回到 Gboard；若出現選單，請選 Gboard。</string>
+    <string name="test_editor_hint">點這裡測試輸入，或到其他 App 的文字欄位測試</string>
+    <string name="prototype_limitations">此版僅驗證鍵盤切換與文字輸入，尚未提供錄音或 AI 語音辨識。錄音及離線模型會在實機流程驗收後加入。\n不會透過 Gboard 的麥克風按鈕啟動。</string>
+    <string name="ime_panel_title">Local AI Voice · 鍵盤流程測試</string>
+    <string name="ime_ready">請輸入測試文字，再返回原鍵盤。</string>
+    <string name="editor_unavailable">沒有可用的文字欄位，請返回鍵盤並重新選擇欄位。</string>
+    <string name="sensitive_editor">密碼欄位停用測試輸入，請返回原鍵盤。</string>
+    <string name="commit_success">已送出測試文字，請確認欄位內容，再按返回。</string>
+    <string name="commit_failed">欄位未接受文字，請重新選擇欄位或返回原鍵盤。</string>
+    <string name="picker_fallback">無法自動返回，請在系統選單選擇原鍵盤。</string>
 </resources>

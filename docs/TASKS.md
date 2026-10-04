@@ -18,13 +18,15 @@ Agents: read `/AGENTS.md` before working on this file. Check an item only after 
 Existing code is a skeleton, not yet verified on the target physical device.
 
 ### M1.1 Build hygiene
-- [ ] Add/use Gradle Wrapper so `./gradlew assembleDebug` is reproducible.
-- [ ] Build debug APK successfully.
-- [ ] Fix compile/resource/API issues without changing product architecture.
+- [x] Add/use Gradle Wrapper so `./gradlew assembleDebug` is reproducible.
+- [x] Build debug APK successfully.
+- [x] Fix compile/resource/API issues without changing product architecture.
 
 Acceptance:
 - clean checkout can build with documented JDK/Android SDK prerequisites;
 - exact command is documented.
+
+Verification (2026-10-04): Gradle 8.9 / JDK 17 / Android SDK 35 build succeeded on ARM64 Linux with the local QEMU aapt2 override documented in README. `assembleDebug`, `testDebugUnitTest` (NO-SOURCE; no test cases yet) and `lintDebug` succeeded. Lint: 0 errors, 4 warnings (existing dependency versions, backup rules, missing app icon). Debug APK v2 signature verified. GitHub Actions provides a clean x86_64 checkout build and APK artifact. Physical-device validation remains pending.
 
 ### M1.2 Physical-device acceptance
 - [ ] Install on physical Android device.

@@ -8,3 +8,14 @@
 .externalNativeBuild
 .cxx
 app/build
+
+# Private runtime assets and signing material
+*.apk
+*.aab
+*.litertlm
+*.tflite
+*.task
+*.wav
+*.pcm
+*.jks
+*.keystore
