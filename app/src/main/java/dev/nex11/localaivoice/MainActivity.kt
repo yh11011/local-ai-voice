@@ -16,6 +16,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import dev.nex11.localaivoice.ime.VoiceImeService
+import dev.nex11.localaivoice.diagnostics.AudioSpikeActivity
 
 class MainActivity : AppCompatActivity() {
     private lateinit var status: TextView
@@ -55,6 +56,10 @@ class MainActivity : AppCompatActivity() {
         layout.addView(Button(this).apply {
             text = getString(R.string.choose_ime)
             setOnClickListener { getSystemService(InputMethodManager::class.java).showInputMethodPicker() }
+        })
+        layout.addView(Button(this).apply {
+            text = getString(R.string.open_audio_spike)
+            setOnClickListener { startActivity(Intent(this@MainActivity, AudioSpikeActivity::class.java)) }
         })
         layout.addView(TextView(this).apply { text = getString(R.string.prototype_limitations) })
         setContentView(scroll)

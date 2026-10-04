@@ -63,13 +63,12 @@ No text/model logic belongs here.
 
 ### inference
 
-Current abstraction:
-`VoiceInferenceEngine.transcribeAndRewrite(audio: ByteArray)`
+Current abstraction separates `initialize(model: File, backend)`, `transcribeAndRewrite(RecordedAudio, mode, stoppedAtMs?, onPartial)` and `close()`. Results carry text plus latency/PSS metadata; typed failures distinguish missing model, initialization, unsupported runtime, generation and empty results. Coroutine cancellation propagates rather than being converted into a successful result.
 
-This may evolve once the real runtime API is integrated. Preserve an abstraction capable of supporting multiple implementations.
+`RecordedAudio` carries mono PCM16 samples at 16 kHz. The adapter builds encoded WAV bytes before creating `Content.AudioBytes`; bare PCM is not passed as an audio attachment.
 
 Possible implementations:
-- `LiteRtVoiceInferenceEngine`
+- `LiteRtVoiceInferenceEngine` (implemented with LiteRT-LM 0.11.0 for the isolated spike)
 - experimental fake/test engine
 - later hybrid composition
 
@@ -231,3 +230,11 @@ Do not persist editor contents.
 Do not log dictated audio/text by default.
 Avoid recording in sensitive/password contexts unless explicitly designed and justified.
 Keep processing local for the core MVP.
+
+## 11. Isolated audio spike (0.2.0)
+
+`diagnostics/AudioSpikeActivity` and its ViewModel own the development screen and orchestration. `audio/` owns recording and strict WAV conversion/parsing; `model/LocalModelStore` imports an explicitly selected `.litertlm` into private storage via a temporary file and atomic replacement. No model download/network client is added.
+
+The inference adapter serializes Engine/Conversation lifecycle with a mutex on a background dispatcher. Engine initialization is explicit and reusable, every clip gets a new Conversation, asynchronous text chunks update the development screen, and cancellation calls `cancelProcess()` before closing the Conversation. A cancelled native initialization is released after its blocking call returns. The ViewModel releases the Engine asynchronously when cleared; no runtime API is referenced by the IME.
+
+This is a complete-clip experiment with manual recording-stop and transcription controls, not streaming microphone ingestion. Its metrics distinguish total request processing from stop-to-result time that includes manual waiting. PSS is a snapshot rather than peak memory. See `AUDIO_SPIKE_TEST.md` for model/storage/licensing and the user-side acceptance procedure.

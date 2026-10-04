@@ -3,17 +3,24 @@
 ## Important entry points
 
 - `AGENTS.md`: development order, privacy and architecture rules.
-- `docs/PROJECT_PLAN.md`, `docs/ARCHITECTURE.md`, `docs/TASKS.md`: product definition, boundaries and evidence-based acceptance.
-- `app/src/main/java/dev/nex11/localaivoice/MainActivity.kt`: setup status, input-method settings/picker and local test editor.
+- `docs/PROJECT_PLAN.md`, `docs/ARCHITECTURE.md`, `docs/AI_EDGE_INTEGRATION.md`, `docs/TASKS.md`: product definition, boundaries and evidence-based acceptance.
+- `app/src/main/java/dev/nex11/localaivoice/MainActivity.kt`: setup status, input-method settings/picker, local test editor and isolated audio-test entry.
 - `app/src/main/java/dev/nex11/localaivoice/ime/VoiceImeService.kt`: voice IME lifecycle, guarded test commit and previous-keyboard/picker flow.
-- `app/src/main/java/dev/nex11/localaivoice/inference/VoiceInferenceEngine.kt`: future local inference boundary; no implementation yet.
+- `app/src/main/java/dev/nex11/localaivoice/diagnostics/`: isolated audio/model test UI and ViewModel; permission, state, cancellation and metrics display.
+- `app/src/main/java/dev/nex11/localaivoice/audio/`: 30-second microphone recorder, formatted PCM, strict WAV encoding/decoding; pure tests in `app/src/test/`.
+- `app/src/main/java/dev/nex11/localaivoice/inference/`: runtime boundary, Raw/Smart prompts and pinned LiteRT-LM Engine/Conversation adapter.
+- `app/src/main/java/dev/nex11/localaivoice/model/`: atomic app-private local model import and storage checks.
+- `app/src/main/java/dev/nex11/localaivoice/metrics/`: monotonic audio/runtime timings and approximate PSS result metadata.
+- `app/src/main/assets/third_party/litertlm/`: runtime redistribution license/notices from the official Maven AAR.
 - `app/src/main/AndroidManifest.xml`, `app/src/main/res/xml/method.xml`: app/service registration and voice subtype.
 - `app/src/main/res/values/`: Traditional Chinese strings, theme and stable test-editor ID.
 - `build.gradle.kts`, `app/build.gradle.kts`, `gradle/wrapper/`: pinned Android/Kotlin/Gradle build configuration.
 - `.github/workflows/android.yml`: x86_64 build, unit-test task, lint and downloadable Debug APK.
-- `docs/DEVICE_TEST.md`: Xiaomi 15/adb acceptance procedure and actual verification status.
+- `docs/DEVICE_TEST.md`, `docs/AUDIO_SPIKE_TEST.md`: user-computer Xiaomi 15/adb acceptance, model setup and isolated audio inference procedure.
 
 ## Change log (latest 20)
+
+- 2026-10-04: Pull upstream LiteRT-LM guide; add isolated recording/WAV/model import/direct inference spike and tests. Physical-device validation remains pending; no IME inference integration.
 
 - 2026-10-04: Clarify VPS/GitHub delivery and user-computer device testing; no code or entry-point changes.
 

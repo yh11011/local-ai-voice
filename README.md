@@ -15,7 +15,9 @@ A coding agent should read all four before changing architecture or selecting th
 
 ## Current status
 
-The repository contains the **Milestone 1 Voice IME skeleton**, but physical-device acceptance is still pending.
+The repository contains the **Milestone 1 Voice IME shell** and an **isolated recording/LiteRT-LM audio spike (0.2.0)**. Physical-device acceptance, model quality and performance remain pending.
+
+For this version, open **錄音與本機 AI 測試** to import Gemma 3n E2B, initialize the model, choose a WAV fixture or record speech, and display Raw/Smart Traditional Chinese output and timing. Read the [audio spike setup and testing guide](docs/AUDIO_SPIKE_TEST.md) before testing; the multi-gigabyte model is not included in the APK.
 
 Implemented:
 - Android `InputMethodService`
@@ -27,7 +29,15 @@ Implemented:
 - return-to-previous-keyboard flow with picker fallback
 - `VoiceInferenceEngine` boundary for LiteRT-LM / Gemma
 
-Do not interpret this as a completed voice-AI implementation. Microphone capture and model inference are later milestones.
+Audio spike implemented:
+- runtime microphone permission, independent 16 kHz mono PCM16 recorder and 30-second limit;
+- WAV import/export with deterministic format checks and JVM tests;
+- app-private local model import (no download or access to Gallery-private files);
+- pinned `com.google.ai.edge.litertlm:litertlm-android:0.11.0` with GPU/CPU selection and CPU audio encoder;
+- explicit model initialization, fresh Conversation per clip, cancellable async text output;
+- Raw/Smart prompts and initialization/preprocessing/TTFT/inference/request/PSS diagnostics.
+
+Google AI Edge Gallery is a reference implementation only. This does not implement the integrated voice IME: results are displayed on the test page and are not committed into other apps. Actual audio recognition on the target phone is not yet verified.
 
 ## Architecture
 
@@ -71,7 +81,7 @@ Open the repository in Android Studio and let it configure the SDK, or set `ANDR
 ./gradlew :app:testDebugUnitTest :app:lintDebug
 ```
 
-APK: `app/build/outputs/apk/debug/app-debug.apk`. It is automatically debug-signed; no release signing key or model is required for this stage.
+APK: `app/build/outputs/apk/debug/app-debug.apk`. It is automatically debug-signed; no release signing key is required. The audio spike requires a separately downloaded/imported model.
 
 GitHub Actions also builds/checks on pushes to `main`, pull requests and manual dispatches. Download `local-ai-voice-debug` from the successful [Actions run](https://github.com/yh11011/local-ai-voice/actions). APKs are build artifacts, not Git files.
 

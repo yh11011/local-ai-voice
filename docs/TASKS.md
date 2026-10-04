@@ -45,24 +45,26 @@ Acceptance:
 
 ## M2 — Audio capture
 
+2026-10-04 scope: at the user's explicit request, prepare the isolated recording/WAV and direct LiteRT-LM audio spike for user-side device testing while M1.2 remains pending. This does not approve connecting inference to the IME or declare any physical-device acceptance complete. See `AUDIO_SPIKE_TEST.md`.
+
 ### M2.1 Permission flow
-- [ ] Add runtime `RECORD_AUDIO` permission handling.
-- [ ] Provide clear denied/permanently-denied state.
+- [x] Add runtime `RECORD_AUDIO` permission handling.
+- [x] Provide clear denied/permanently-denied state.
 - [ ] Ensure IME remains usable when permission is unavailable.
 
 ### M2.2 Recorder abstraction
-- [ ] Create `audio/` package.
-- [ ] Implement recorder independently of `VoiceImeService`.
-- [ ] Define deterministic audio format.
-- [ ] Support start, stop, cancel.
-- [ ] Add maximum duration.
+- [x] Create `audio/` package.
+- [x] Implement recorder independently of `VoiceImeService`.
+- [x] Define deterministic audio format.
+- [x] Support start, stop, cancel.
+- [x] Add maximum duration.
 - [ ] Ensure resources are released on cancellation/service teardown.
 
 ### M2.3 Audio validation screen/path
-- [ ] Provide development path to record a short clip outside model inference.
+- [x] Provide development path to record a short clip outside model inference.
 - [ ] Verify non-empty PCM/WAV output.
 - [ ] Record duration and byte size.
-- [ ] Add unit tests for pure audio conversion/header code where practical.
+- [x] Add unit tests for pure audio conversion/header code where practical.
 
 Acceptance:
 a short utterance can be captured repeatedly without crashes/leaked recorder state and produces deterministic model-ready audio.
@@ -76,21 +78,21 @@ Do this as an isolated experiment before deeply wiring it into IME lifecycle.
 ### M3.1 Research/runtime integration
 
 Implementation handoff: read `docs/AI_EDGE_INTEGRATION.md` first. **AI Edge Gallery is a reference app; integrate the `com.google.ai.edge.litertlm:litertlm-android` runtime, not a Gallery SDK.**
-- [ ] Verify current Google AI Edge/LiteRT-LM dependency/API versions from primary sources.
-- [ ] Document model/runtime hardware requirements.
-- [ ] Determine required audio representation.
+- [x] Verify current Google AI Edge/LiteRT-LM dependency/API versions from primary sources.
+- [x] Document model/runtime hardware requirements.
+- [x] Determine required audio representation.
 - [ ] Determine whether audio input is complete-clip only or supports useful incremental streaming.
-- [ ] Record model licensing/distribution requirements.
+- [x] Record model licensing/distribution requirements.
 
 ### M3.2 Engine implementation
-- [ ] Implement a LiteRT-backed `VoiceInferenceEngine` (or revise interface with rationale).
-- [ ] Keep model initialization separate from per-utterance inference.
-- [ ] Support cancellation.
-- [ ] Return structured errors rather than crashing IME.
+- [x] Implement a LiteRT-backed `VoiceInferenceEngine` (or revise interface with rationale).
+- [x] Keep model initialization separate from per-utterance inference.
+- [x] Support cancellation.
+- [x] Return structured errors rather than crashing IME.
 
 ### M3.3 Prompt/output contract
-- [ ] Implement Raw mode.
-- [ ] Implement Smart Traditional Chinese mode.
+- [x] Implement Raw mode.
+- [x] Implement Smart Traditional Chinese mode.
 - [ ] Smart mode removes non-semantic fillers.
 - [ ] Smart mode adds punctuation/corrects obvious recognition errors.
 - [ ] Verify prompts do not cause the model to answer dictated requests.
@@ -110,6 +112,8 @@ Acceptance:
 we have real measurements, not architectural guesses.
 
 ---
+
+Implementation verification (2026-10-04): direct LiteRT-LM `0.11.0` integration compiles with Kotlin `2.2.21`. The isolated screen imports an app-private model, initializes GPU/CPU with the audio encoder on CPU, sends complete WAV bytes + Raw/Smart prompt via `sendMessageAsync`, and exposes result/timing/PSS. The recorder is limited to 30 s, releases on coroutine cancellation, and is independent of the IME. Pure WAV tests pass. Checked implementation items above do not imply real microphone/native-runtime/quality validation; M1.2, M2 acceptance, M3 benchmarks and model behavior remain pending user-side physical-device tests. No model is available on the VPS. No incremental/live audio claim is made.
 
 ## M4 — Pipeline architecture decision
 
