@@ -129,6 +129,10 @@ Keep literal/raw transcription available for debugging and later user choice.
 - Password/sensitive input fields require special care; do not automatically capture speech in them.
 - Add logs useful for development without logging dictated content by default.
 
+## AI-assisted physical-device testing
+
+Before guiding model download, loading, recording, or recognition on the user's computer/phone, read `docs/AI_DEVICE_TEST_RUNBOOK.md`. It identifies the exact Gemma model, browser download versus Local AI Voice import/load, actual button labels, failure handling and evidence template. Gallery is not required and is not this app's model downloader. Have the user complete Hugging Face login/license consent; never claim device acceptance from build success or an imported file.
+
 ## Validation
 
 For every meaningful change:

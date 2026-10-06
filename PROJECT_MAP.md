@@ -16,9 +16,12 @@
 - `app/src/main/res/values/`: Traditional Chinese strings, theme and stable test-editor ID.
 - `build.gradle.kts`, `app/build.gradle.kts`, `gradle/wrapper/`: pinned Android/Kotlin/Gradle build configuration.
 - `.github/workflows/android.yml`: x86_64 build, unit-test task, lint and downloadable Debug APK.
+- `docs/AI_DEVICE_TEST_RUNBOOK.md`: AI-facing exact model/browser-download/App-import/record/recognize procedure, troubleshooting and evidence template; linked from AGENTS and README.
 - `docs/DEVICE_TEST.md`, `docs/AUDIO_SPIKE_TEST.md`: user-computer Xiaomi 15/adb acceptance, model setup and isolated audio inference procedure.
 
 ## Change log (latest 20)
+
+- 2026-10-06: Add AI-facing physical-device runbook, exact model/download versus App loading roles, real button labels and evidence template; link AGENTS/README. Documentation only; physical-device acceptance unchanged.
 
 - 2026-10-04: Pull upstream LiteRT-LM guide; add isolated recording/WAV/model import/direct inference spike and tests. Physical-device validation remains pending; no IME inference integration.
 

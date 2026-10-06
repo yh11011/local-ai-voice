@@ -13,6 +13,8 @@ Start here:
 
 A coding agent should read all four before changing architecture or selecting the next milestone.
 
+**For an AI assisting on the user's computer/phone:** read [AI device-test runbook (繁體中文)](docs/AI_DEVICE_TEST_RUNBOOK.md) first. It names the exact model and browser download source, distinguishes Local AI Voice from Gallery, and provides import/load/record/recognize steps and a result template.
+
 ## Current status
 
 The repository contains the **Milestone 1 Voice IME shell** and an **isolated recording/LiteRT-LM audio spike (0.2.0)**. Physical-device acceptance, model quality and performance remain pending.
