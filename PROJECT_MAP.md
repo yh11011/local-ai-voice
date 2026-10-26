@@ -5,9 +5,10 @@
 - `AGENTS.md`: development order, privacy and architecture rules.
 - `docs/PROJECT_PLAN.md`, `docs/ARCHITECTURE.md`, `docs/AI_EDGE_INTEGRATION.md`, `docs/TASKS.md`: product definition, boundaries and evidence-based acceptance.
 - `app/src/main/java/dev/nex11/localaivoice/MainActivity.kt`: setup status, input-method settings/picker, local test editor and isolated audio-test entry.
-- `app/src/main/java/dev/nex11/localaivoice/ime/VoiceImeService.kt`: voice IME lifecycle, guarded test commit and previous-keyboard/picker flow.
+- `app/src/main/java/dev/nex11/localaivoice/ime/VoiceImeService.kt`: voice IME lifecycle, on-device voice dictation controls, guarded text commit and previous-keyboard/picker flow.
+- `app/src/main/java/dev/nex11/localaivoice/transcription/VoiceDictationController.kt`: runtime-agnostic IME dictation coordinator (recording, GPU/CPU lazy initialization with fallback, Smart/Raw transcription and cancellation); unit tests in `app/src/test/`.
 - `app/src/main/java/dev/nex11/localaivoice/diagnostics/`: isolated audio/model test UI and ViewModel; permission, state, cancellation and metrics display.
-- `app/src/main/java/dev/nex11/localaivoice/audio/`: 30-second microphone recorder, formatted PCM, strict WAV encoding/decoding; pure tests in `app/src/test/`.
+- `app/src/main/java/dev/nex11/localaivoice/audio/`: `AudioCaptureSource` boundary, 30-second microphone recorder, formatted PCM, strict WAV encoding/decoding; pure tests in `app/src/test/`.
 - `app/src/main/java/dev/nex11/localaivoice/inference/`: runtime boundary, Raw/Smart prompts and pinned LiteRT-LM Engine/Conversation adapter.
 - `app/src/main/java/dev/nex11/localaivoice/model/`: atomic app-private local model import and storage checks.
 - `app/src/main/java/dev/nex11/localaivoice/metrics/`: monotonic audio/runtime timings and approximate PSS result metadata.
@@ -20,6 +21,8 @@
 - `docs/DEVICE_TEST.md`, `docs/AUDIO_SPIKE_TEST.md`: user-computer Xiaomi 15/adb acceptance, model setup and isolated audio inference procedure.
 
 ## Change log (latest 20)
+
+- 2026-10-26: Integrate recording and `VoiceInferenceEngine` pipeline into `VoiceImeService` via `VoiceDictationController` with GPU-to-CPU fallback, Smart/Raw mode toggle and JVM unit tests (`VoiceDictationControllerTest`). Preserve M1.2 test-commit button and sensitive-editor guards.
 
 - 2026-10-06: Add AI-facing physical-device runbook, exact model/download versus App loading roles, real button labels and evidence template; link AGENTS/README. Documentation only; physical-device acceptance unchanged.
 

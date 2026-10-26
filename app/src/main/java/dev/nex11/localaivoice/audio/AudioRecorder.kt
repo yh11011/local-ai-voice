@@ -14,15 +14,20 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
+interface AudioCaptureSource {
+    fun stop()
+    suspend fun capture(): RecordedAudio
+}
+
 /** One capture at a time. Caller owns permission and cancels its Job on lifecycle interruption. */
-class AudioRecorder {
+class AudioRecorder : AudioCaptureSource {
     private val running = AtomicBoolean(false)
     private val stopRequested = AtomicBoolean(false)
 
-    fun stop() { stopRequested.set(true) }
+    override fun stop() { stopRequested.set(true) }
 
-    @SuppressLint("MissingPermission") // Checked by the foreground test Activity before capture.
-    suspend fun capture(): RecordedAudio {
+    @SuppressLint("MissingPermission") // Checked by the foreground test Activity or IME before capture.
+    override suspend fun capture(): RecordedAudio {
         check(running.compareAndSet(false, true)) { "A recording is already active" }
         stopRequested.set(false)
         return try {

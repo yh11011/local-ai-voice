@@ -4,4 +4,7 @@
     <item name="transcription_modes" type="id" />
     <item name="mode_smart" type="id" />
     <item name="mode_raw" type="id" />
+    <item name="ime_mode_group" type="id" />
+    <item name="ime_mode_smart" type="id" />
+    <item name="ime_mode_raw" type="id" />
 </resources>
