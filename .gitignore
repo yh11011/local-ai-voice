@@ -19,3 +19,5 @@ app/build
 *.pcm
 *.jks
 *.keystore
+
+/test-reports

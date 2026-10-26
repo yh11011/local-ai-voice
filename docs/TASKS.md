@@ -29,7 +29,7 @@ Acceptance:
 Verification (2026-10-04): Gradle 8.9 / JDK 17 / Android SDK 35 build succeeded on ARM64 Linux with the local QEMU aapt2 override documented in README. `assembleDebug`, `testDebugUnitTest` (NO-SOURCE; no test cases yet) and `lintDebug` succeeded. Lint: 0 errors, 4 warnings (existing dependency versions, backup rules, missing app icon). Debug APK v2 signature verified. GitHub Actions provides a clean x86_64 checkout build and APK artifact. Physical-device validation remains pending.
 
 ### M1.2 Physical-device acceptance
-- [ ] Install on physical Android device.
+- [x] Install on physical Android device.
 - [ ] Enable Local AI Voice in input method settings.
 - [ ] From a Gboard text field, switch to Local AI Voice.
 - [ ] Press test commit and verify text reaches the original app.
@@ -62,8 +62,8 @@ Acceptance:
 
 ### M2.3 Audio validation screen/path
 - [x] Provide development path to record a short clip outside model inference.
-- [ ] Verify non-empty PCM/WAV output.
-- [ ] Record duration and byte size.
+- [x] Verify non-empty PCM/WAV output.
+- [x] Record duration and byte size.
 - [x] Add unit tests for pure audio conversion/header code where practical.
 
 Acceptance:
@@ -110,6 +110,8 @@ For representative short Traditional Chinese clips record:
 
 Acceptance:
 we have real measurements, not architectural guesses.
+
+Partial physical-device verification (2026-10-05): version 0.2.0 installed on Xiaomi 15 / Android 16 / HyperOS OS3.0.303.0.WOCTWXM. WAV import/error handling, microphone recording/export/reimport, cancellation, background interruption and 30-second automatic stop were exercised. The recorded fixture is 10320 ms / 330240 PCM bytes; auto-stop produced 29960 ms / 958720 bytes. Build and 12 JVM tests passed; Lint 0 errors / 9 warnings. No Gemma model is imported yet, so all model quality/runtime/latency acceptance remains pending. IME enable/switch/commit/return remains untested. See `test-results/2026-10-05-audio-spike.md` for evidence and limits.
 
 ---
 

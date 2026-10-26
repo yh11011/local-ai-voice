@@ -23,6 +23,8 @@
 
 - 2026-10-06: Add AI-facing physical-device runbook, exact model/download versus App loading roles, real button labels and evidence template; link AGENTS/README. Documentation only; physical-device acceptance unchanged.
 
+- 2026-10-05: Updated to main add2690 and tested 0.2.0 recording/WAV flows on Xiaomi 15; partial results in `docs/test-results/2026-10-05-audio-spike.md`. Model inference and IME acceptance remain pending.
+
 - 2026-10-04: Pull upstream LiteRT-LM guide; add isolated recording/WAV/model import/direct inference spike and tests. Physical-device validation remains pending; no IME inference integration.
 
 - 2026-10-04: Clarify VPS/GitHub delivery and user-computer device testing; no code or entry-point changes.
