@@ -100,7 +100,9 @@ class LiteRtVoiceInferenceEngine(private val cacheDirectory: File) : VoiceInfere
                 }
                 complete = true
                 val finalText = text.toString().trim()
-                if (finalText.isEmpty()) throw VoiceInferenceException(InferenceError.EMPTY_RESULT)
+                if (TranscriptionPrompts.isNoSpeechPlaceholder(finalText)) {
+                    throw VoiceInferenceException(InferenceError.EMPTY_RESULT)
+                }
                 val endedAt = SystemClock.elapsedRealtime()
                 InferenceResult(finalText, InferenceMetrics(
                     audioDurationMs = audio.durationMs,

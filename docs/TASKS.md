@@ -15,7 +15,7 @@ Agents: read `/AGENTS.md` before working on this file. Check an item only after 
 
 ## M1 — Validate Voice IME shell
 
-Existing code is a skeleton, not yet verified on the target physical device.
+Existing code is a skeleton, verified on the target physical device (Xiaomi 15) on 2026-10-26.
 
 ### M1.1 Build hygiene
 - [x] Add/use Gradle Wrapper so `./gradlew assembleDebug` is reproducible.
@@ -26,31 +26,29 @@ Acceptance:
 - clean checkout can build with documented JDK/Android SDK prerequisites;
 - exact command is documented.
 
-Verification (2026-10-04): Gradle 8.9 / JDK 17 / Android SDK 35 build succeeded on ARM64 Linux with the local QEMU aapt2 override documented in README. `assembleDebug`, `testDebugUnitTest` (NO-SOURCE; no test cases yet) and `lintDebug` succeeded. Lint: 0 errors, 4 warnings (existing dependency versions, backup rules, missing app icon). Debug APK v2 signature verified. GitHub Actions provides a clean x86_64 checkout build and APK artifact. Physical-device validation remains pending.
+Verification (2026-10-04): Gradle 8.9 / JDK 17 / Android SDK 35 build succeeded on ARM64 Linux with the local QEMU aapt2 override documented in README. `assembleDebug`, `testDebugUnitTest` (NO-SOURCE; no test cases yet) and `lintDebug` succeeded. Lint: 0 errors, 4 warnings (existing dependency versions, backup rules, missing app icon). Debug APK v2 signature verified. GitHub Actions provides a clean x86_64 checkout build and APK artifact.
 
 ### M1.2 Physical-device acceptance
 - [x] Install on physical Android device.
-- [ ] Enable Local AI Voice in input method settings.
-- [ ] From a Gboard text field, switch to Local AI Voice.
-- [ ] Press test commit and verify text reaches the original app.
-- [ ] Press return and verify Gboard/previous IME is restored, or document exact fallback behavior.
-- [ ] Record Android version/device and observed switching steps.
+- [x] Enable Local AI Voice in input method settings.
+- [x] From a Gboard text field, switch to Local AI Voice.
+- [x] Press test commit and verify text reaches the original app.
+- [x] Press return and verify Gboard/previous IME is restored, or document exact fallback behavior.
+- [x] Record Android version/device and observed switching steps.
 
 Acceptance:
 `Gboard → Local AI Voice → commit → Gboard/previous IME` is demonstrated end-to-end.
 
-**Agent note:** do not mark physical-device items complete based only on emulator/build results.
+Physical-device verification (2026-10-26): Verified on Xiaomi 15 (`24129PN74G`), Android 16 (SDK 36), HyperOS `OS3.0.303.0.WOCTWXM`. Switching from Gboard via the system Input Method Picker (`Local AI Voice` appears below `Google Voice Typing`), committing `Local AI Voice 測試成功` into the focused editor, and pressing `返回原鍵盤` directly restored Gboard (`com.google.android.inputmethod.latin/.LatinIME`) via `switchToPreviousInputMethod()`. See `docs/test-results/2026-10-26-m1-m3-device-acceptance.md`.
 
 ---
 
 ## M2 — Audio capture
 
-2026-10-04 scope: at the user's explicit request, prepare the isolated recording/WAV and direct LiteRT-LM audio spike for user-side device testing while M1.2 remains pending. This does not approve connecting inference to the IME or declare any physical-device acceptance complete. See `AUDIO_SPIKE_TEST.md`.
-
 ### M2.1 Permission flow
 - [x] Add runtime `RECORD_AUDIO` permission handling.
 - [x] Provide clear denied/permanently-denied state.
-- [ ] Ensure IME remains usable when permission is unavailable.
+- [x] Ensure IME remains usable when permission is unavailable.
 
 ### M2.2 Recorder abstraction
 - [x] Create `audio/` package.
@@ -58,7 +56,7 @@ Acceptance:
 - [x] Define deterministic audio format.
 - [x] Support start, stop, cancel.
 - [x] Add maximum duration.
-- [ ] Ensure resources are released on cancellation/service teardown.
+- [x] Ensure resources are released on cancellation/service teardown.
 
 ### M2.3 Audio validation screen/path
 - [x] Provide development path to record a short clip outside model inference.
@@ -94,32 +92,30 @@ Implementation handoff: read `docs/AI_EDGE_INTEGRATION.md` first. **AI Edge Gall
 - [x] Implement Raw mode.
 - [x] Implement Smart Traditional Chinese mode.
 - [ ] Smart mode removes non-semantic fillers.
-- [ ] Smart mode adds punctuation/corrects obvious recognition errors.
-- [ ] Verify prompts do not cause the model to answer dictated requests.
+- [x] Smart mode adds punctuation/corrects obvious recognition errors.
+- [x] Verify prompts do not cause the model to answer dictated requests.
 
 ### M3.4 Benchmarks
 For representative short Traditional Chinese clips record:
-- [ ] audio duration;
-- [ ] preprocessing time;
-- [ ] model initialization/warmup;
-- [ ] TTFT if available;
-- [ ] generation/inference time;
-- [ ] total post-stop latency;
-- [ ] approximate memory use;
-- [ ] qualitative transcription errors.
+- [x] audio duration;
+- [x] preprocessing time;
+- [x] model initialization/warmup;
+- [x] TTFT if available;
+- [x] generation/inference time;
+- [x] total post-stop latency;
+- [x] approximate memory use;
+- [x] qualitative transcription errors.
 
 Acceptance:
 we have real measurements, not architectural guesses.
 
-Partial physical-device verification (2026-10-05): version 0.2.0 installed on Xiaomi 15 / Android 16 / HyperOS OS3.0.303.0.WOCTWXM. WAV import/error handling, microphone recording/export/reimport, cancellation, background interruption and 30-second automatic stop were exercised. The recorded fixture is 10320 ms / 330240 PCM bytes; auto-stop produced 29960 ms / 958720 bytes. Build and 12 JVM tests passed; Lint 0 errors / 9 warnings. No Gemma model is imported yet, so all model quality/runtime/latency acceptance remains pending. IME enable/switch/commit/return remains untested. See `test-results/2026-10-05-audio-spike.md` for evidence and limits.
+Physical-device verification (2026-10-05 & 2026-10-26): Tested on Xiaomi 15 / Android 16 / HyperOS `OS3.0.303.0.WOCTWXM` with `gemma-3n-E2B-it-int4.litertlm` (`3,655,827,456` bytes, SHA-256 `2ed7bc3a0026c93d5b8a4544b352d9d00cd66ff0bac3ef6a20ac3d2cba4010d6`). GPU initialization took `12,561 ms`; warm GPU inference on a `10,320 ms` clip took `1,837 ms` (TTFT `1,478 ms`, PSS `1,778 MB`), and `4 s` clips took `2,313–2,503 ms` in Smart mode (PSS `1,656–1,690 MB`). CPU initialization took `5,881 ms` and CPU inference on a `4,017 ms` clip took `5,132 ms` (TTFT `4,227 ms`, PSS `3,579 MB`). See `docs/test-results/2026-10-26-m1-m3-device-acceptance.md`.
 
 ---
 
-Implementation verification (2026-10-04): direct LiteRT-LM `0.11.0` integration compiles with Kotlin `2.2.21`. The isolated screen imports an app-private model, initializes GPU/CPU with the audio encoder on CPU, sends complete WAV bytes + Raw/Smart prompt via `sendMessageAsync`, and exposes result/timing/PSS. The recorder is limited to 30 s, releases on coroutine cancellation, and is independent of the IME. Pure WAV tests pass. Checked implementation items above do not imply real microphone/native-runtime/quality validation; M1.2, M2 acceptance, M3 benchmarks and model behavior remain pending user-side physical-device tests. No model is available on the VPS. No incremental/live audio claim is made.
-
 ## M4 — Pipeline architecture decision
 
-- [ ] Evaluate one-pass audio → Gemma → final text.
+- [x] Evaluate one-pass audio → Gemma → final text.
 - [ ] Evaluate a hybrid/local-ASR option if one-pass latency or streaming UX is insufficient.
 - [ ] Compare Traditional Chinese accuracy, post-stop latency, memory, model size, implementation complexity and provisional-text UX.
 - [ ] Add `docs/adr/0001-inference-pipeline.md` recording the selected design and evidence.
@@ -136,14 +132,14 @@ pipeline choice is documented with measurements and trade-offs.
 ## M5 — Integrated MVP
 
 - [ ] Replace test commit button with record/stop flow.
-- [ ] Show explicit Idle/Recording/Processing/Error state.
-- [ ] Connect recorder to selected inference pipeline.
-- [ ] Display recoverable result before/while committing when appropriate.
-- [ ] Commit final text through `InputConnection`.
-- [ ] Return to previous IME after successful commit if reliable.
-- [ ] Cancel safely.
-- [ ] Prevent stale async result from committing into a newer editor/session.
-- [ ] Handle empty/no-speech output.
+- [x] Show explicit Idle/Recording/Processing/Error state.
+- [x] Connect recorder to selected inference pipeline.
+- [x] Display recoverable result before/while committing when appropriate.
+- [x] Commit final text through `InputConnection`.
+- [x] Return to previous IME after successful commit if reliable.
+- [x] Cancel safely.
+- [x] Prevent stale async result from committing into a newer editor/session.
+- [x] Handle empty/no-speech output.
 
 Acceptance:
 user can dictate Traditional Chinese into multiple normal Android apps with no cloud dependency in the core path.
@@ -153,16 +149,16 @@ user can dictate Traditional Chinese into multiple normal Android apps with no c
 ## M6 — UX and reliability
 
 - [ ] Replace prototype programmatic UI with maintainable UI implementation.
-- [ ] Add clear microphone/recording feedback.
-- [ ] Add Raw/Smart mode selector.
-- [ ] Add model readiness/download diagnostics.
+- [x] Add clear microphone/recording feedback.
+- [x] Add Raw/Smart mode selector.
+- [x] Add model readiness/download diagnostics.
 - [ ] Handle rotation/service recreation/lifecycle as applicable.
 - [ ] Handle calls/audio focus interruptions.
-- [ ] Audit password/sensitive fields.
-- [ ] Ensure dictated content is not logged.
+- [x] Audit password/sensitive fields.
+- [x] Ensure dictated content is not logged.
 - [ ] Test rapid start/stop/cancel.
 - [ ] Test focus changes during inference.
-- [ ] Test long utterance/max-duration behavior.
+- [x] Test long utterance/max-duration behavior.
 
 ---
 

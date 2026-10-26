@@ -9,7 +9,7 @@
 - `app/src/main/java/dev/nex11/localaivoice/transcription/VoiceDictationController.kt`: runtime-agnostic IME dictation coordinator (recording, GPU/CPU lazy initialization with fallback, Smart/Raw transcription and cancellation); unit tests in `app/src/test/`.
 - `app/src/main/java/dev/nex11/localaivoice/diagnostics/`: isolated audio/model test UI and ViewModel; permission, state, cancellation and metrics display.
 - `app/src/main/java/dev/nex11/localaivoice/audio/`: `AudioCaptureSource` boundary, 30-second microphone recorder, formatted PCM, strict WAV encoding/decoding; pure tests in `app/src/test/`.
-- `app/src/main/java/dev/nex11/localaivoice/inference/`: runtime boundary, Raw/Smart prompts and pinned LiteRT-LM Engine/Conversation adapter.
+- `app/src/main/java/dev/nex11/localaivoice/inference/`: runtime boundary, Raw/Smart prompts (with no-speech sentinel filtering and strict `zh-TW` constraint) and pinned LiteRT-LM Engine/Conversation adapter.
 - `app/src/main/java/dev/nex11/localaivoice/model/`: atomic app-private local model import and storage checks.
 - `app/src/main/java/dev/nex11/localaivoice/metrics/`: monotonic audio/runtime timings and approximate PSS result metadata.
 - `app/src/main/assets/third_party/litertlm/`: runtime redistribution license/notices from the official Maven AAR.
@@ -19,8 +19,11 @@
 - `.github/workflows/android.yml`: x86_64 build, unit-test task, lint and downloadable Debug APK.
 - `docs/AI_DEVICE_TEST_RUNBOOK.md`: AI-facing exact model/browser-download/App-import/record/recognize procedure, troubleshooting and evidence template; linked from AGENTS and README.
 - `docs/DEVICE_TEST.md`, `docs/AUDIO_SPIKE_TEST.md`: user-computer Xiaomi 15/adb acceptance, model setup and isolated audio inference procedure.
+- `docs/test-results/2026-10-05-audio-spike.md`, `docs/test-results/2026-10-26-m1-m3-device-acceptance.md`: physical-device test reports on Xiaomi 15.
 
 ## Change log (latest 20)
+
+- 2026-10-26: Complete Xiaomi 15 physical-device M1.2 IME switching/commit/return acceptance and M3 `gemma-3n-E2B-it-int4.litertlm` GPU/CPU inference benchmarks (`docs/test-results/2026-10-26-m1-m3-device-acceptance.md`). Filter model no-speech placeholder output and strengthen `zh-TW` prompt in `TranscriptionPrompts.kt`.
 
 - 2026-10-26: Integrate recording and `VoiceInferenceEngine` pipeline into `VoiceImeService` via `VoiceDictationController` with GPU-to-CPU fallback, Smart/Raw mode toggle and JVM unit tests (`VoiceDictationControllerTest`). Preserve M1.2 test-commit button and sensitive-editor guards.
 
