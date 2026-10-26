@@ -21,3 +21,5 @@ app/build
 *.keystore
 
 /test-reports
+/models
+

@@ -19,9 +19,12 @@
 - `.github/workflows/android.yml`: x86_64 build, unit-test task, lint and downloadable Debug APK.
 - `docs/AI_DEVICE_TEST_RUNBOOK.md`: AI-facing exact model/browser-download/App-import/record/recognize procedure, troubleshooting and evidence template; linked from AGENTS and README.
 - `docs/DEVICE_TEST.md`, `docs/AUDIO_SPIKE_TEST.md`: user-computer Xiaomi 15/adb acceptance, model setup and isolated audio inference procedure.
+- `docs/MODEL_OPTIMIZATION_HANDOFF.md`, `scripts/fetch-models.sh`, `scripts/fetch-models.ps1`: cross-device model acquisition scripts (`Gemma 3n E2B` and ungated `Gemma 4 E2B`) and 5 latency/accuracy optimization blueprints.
 - `docs/test-results/2026-10-05-audio-spike.md`, `docs/test-results/2026-10-26-m1-m3-device-acceptance.md`: physical-device test reports on Xiaomi 15.
 
 ## Change log (latest 20)
+
+- 2026-10-26: Add `docs/MODEL_OPTIMIZATION_HANDOFF.md` and `scripts/fetch-models.sh` / `scripts/fetch-models.ps1` with verified `Gemma 3n E2B` & ungated `Gemma 4 E2B` download URLs/checksums and 5 latency/accuracy optimization blueprints for cross-device development.
 
 - 2026-10-26: Complete Xiaomi 15 physical-device M1.2 IME switching/commit/return acceptance and M3 `gemma-3n-E2B-it-int4.litertlm` GPU/CPU inference benchmarks (`docs/test-results/2026-10-26-m1-m3-device-acceptance.md`). Filter model no-speech placeholder output and strengthen `zh-TW` prompt in `TranscriptionPrompts.kt`.
 

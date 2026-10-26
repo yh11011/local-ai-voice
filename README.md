@@ -10,8 +10,9 @@ Start here:
 2. [Project plan](docs/PROJECT_PLAN.md) — product definition, scope, risks and milestones.
 3. [Architecture](docs/ARCHITECTURE.md) — module boundaries and inference candidates.
 4. [Development tasks](docs/TASKS.md) — executable backlog and acceptance criteria.
+5. [AI Model & Optimization Handoff Guide](docs/MODEL_OPTIMIZATION_HANDOFF.md) — verified model URLs/hashes (Gemma 3n E2B & ungated Gemma 4 E2B), one-command model download scripts (scripts/fetch-models.sh / scripts/fetch-models.ps1), Xiaomi 15 benchmarks, and 5 concrete latency/accuracy optimization blueprints for other devices/environments.
 
-A coding agent should read all four before changing architecture or selecting the next milestone.
+A coding agent should read all five before changing architecture or selecting the next milestone.
 
 **For an AI assisting on the user's computer/phone:** read [AI device-test runbook (繁體中文)](docs/AI_DEVICE_TEST_RUNBOOK.md) first. It names the exact model and browser download source, distinguishes Local AI Voice from Gallery, and provides import/load/record/recognize steps and a result template.
 
